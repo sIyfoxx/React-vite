@@ -1,17 +1,21 @@
+import { memo, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router';
-import './css/NotFound.css';
+import './NotFound.css';
 
-export default function NotFound() {
+const NotFound = memo(function NotFound() {
   const navigate = useNavigate();
+
+  const handleBack = useCallback(() => {
+    navigate(-1);
+  }, [navigate]);
 
   return (
     <div className="NotFound">
       <div className="NotFound__card">
         <div className="NotFound__code">404</div>
-        <h1 className="NotFound__title">Страница не найдена</h1>
+        <h1 className="NotFound__title">Не найдено</h1>
         <p className="NotFound__subtitle">
-          Похоже, этот маршрут потерялся во времени. Вернитесь на главную
-          или откройте таймер.
+          Этот маршрут потерялся между коктейлями. Вернитесь в ленту или к таймеру.
         </p>
 
         <div className="NotFound__actions">
@@ -21,7 +25,7 @@ export default function NotFound() {
           <button
             type="button"
             className="NotFound__btn NotFound__btn--ghost"
-            onClick={() => navigate(-1)}
+            onClick={handleBack}
           >
             Назад
           </button>
@@ -34,4 +38,6 @@ export default function NotFound() {
       </div>
     </div>
   );
-}
+});
+
+export default NotFound;

@@ -22,7 +22,7 @@ export default function Layout() {
             <NavLink
               key={to}
               to={to}
-              end={to === '/'}              /* "/" активен только на главной */
+              end={to === '/'}
               className={({ isActive }) =>
                 `Layout__link ${isActive ? 'is-active' : ''}`
               }

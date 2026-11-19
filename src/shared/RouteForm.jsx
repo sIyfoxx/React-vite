@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import React from "react";
-import './css/SubmitButton.css';
+import './SubmitButton.css';
 
 export default function RouteForm(){
     const [submit, setSubmit] = useState(false);

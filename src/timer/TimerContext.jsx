@@ -10,6 +10,7 @@ export function TimerProvider({children}){
         if(!isRunning) return;
 
         const id =  setInterval(() => setSecond(s => Math.max(0, s - 1)), 1000);
+        
         return () => clearInterval(id);
     }, [isRunning])
 

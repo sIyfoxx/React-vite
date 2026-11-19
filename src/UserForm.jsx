@@ -13,6 +13,8 @@ export default function UserForm() {
     setSecond(Number(raw));
   }
 
+  
+
   return (
     <div className="Timer">
       <div className="Timer__display">{second}</div>

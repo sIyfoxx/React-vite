@@ -1,34 +1,44 @@
-import { useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import './css/Login.css';
-import { useAuth } from './auth/AuthContext';
+import './Login.css';
+import { useAuth } from '../../context';
+
 import PropTypes from 'prop-types';
 
-
-export default function LoginForm({ onLogin }) {
+const LoginForm = memo(function LoginForm({ onLogin }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
   const { login } = useAuth();
-  
-  async function handleSubmit(e) {
+
+  const handleEmailChange = useCallback((e) => {
+    setEmail(e.target.value);
+  }, []);
+
+  const handlePasswordChange = useCallback((e) => {
+    setPassword(e.target.value);
+  }, []);
+
+  const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
     setError('');
-    console.log(`Email: ${email}, Password: ${password}`);
     try {
-
       await login(email, password);
+      onLogin?.(email, password);
       navigate('/dashboard');
     } catch (err) {
       setError(err.message);
     }
-  }
+  }, [email, password, login, navigate, onLogin]);
+
   return (
     <div className="Login">
       <div className="Login__card">
+        <span className="starburst starburst--sm" style={{ top: 18, left: 22 }} aria-hidden="true" />
+        <span className="starburst starburst--sm" style={{ top: 18, right: 22, animationDelay: '0.4s' }} aria-hidden="true" />
         <h1 className="Login__title">Вход</h1>
-        <p className="Login__subtitle">Войдите, чтобы открыть dashboard</p>
+        <p className="Login__subtitle">Добро пожаловать в бар времени</p>
 
         <form className="Login__form" onSubmit={handleSubmit} noValidate>
           <label className="Login__field">
@@ -39,7 +49,7 @@ export default function LoginForm({ onLogin }) {
               autoComplete="email"
               placeholder="you@example.com"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={handleEmailChange}
             />
           </label>
 
@@ -51,7 +61,7 @@ export default function LoginForm({ onLogin }) {
               autoComplete="current-password"
               placeholder="••••••••"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={handlePasswordChange}
             />
           </label>
 
@@ -69,4 +79,10 @@ export default function LoginForm({ onLogin }) {
       </div>
     </div>
   );
-}
+});
+
+LoginForm.propTypes = {
+  onLogin: PropTypes.func,
+};
+
+export default LoginForm;

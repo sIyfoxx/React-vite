@@ -6,7 +6,6 @@ const PostsContext = createContext(null);
 export function PostsProvider({ children }) {
   const [posts, setPosts] = useState(initialPosts);
 
-  // Лайк посту
   function likePost(postId) {
     setPosts((prev) =>
       prev.map((p) =>
@@ -15,7 +14,6 @@ export function PostsProvider({ children }) {
     );
   }
 
-  // 👍/👎 под комментарием
   function voteReply(postId, replyId, type) {
     setPosts((prev) =>
       prev.map((p) => {
@@ -32,7 +30,6 @@ export function PostsProvider({ children }) {
     );
   }
 
-  // Новый комментарий + оценка посту от комментатора
   function addComment(postId, reply) {
     setPosts((prev) =>
       prev.map((p) => {
