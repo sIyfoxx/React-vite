@@ -13,7 +13,6 @@ export default function UserForm() {
     setSecond(Number(raw));
   }
 
-  
 
   return (
     <div className="Timer">
@@ -27,7 +26,6 @@ export default function UserForm() {
     </div>
   );
 }
-
 UserForm.PropTypes = {
     second: PropTypes.number
 }
